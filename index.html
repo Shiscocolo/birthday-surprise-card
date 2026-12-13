@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f1">
+  <meta name="description" content="一份可以分享的生日祝福，写下名字、年龄、相识天数和专属心意。">
+  <meta property="og:title" content="今天的主角是你 ✨">
+  <meta property="og:description" content="愿新的一岁，快乐常在，所愿皆甜。">
+  <title>生日快乐 ✨ 一份专属祝福</title>
+  <style>
+    :root{color-scheme:light;--ink:#372c40;--muted:#84778b;--pink:#ef7f9d;--purple:#8e72cd;--cream:#fff8f1;--line:#f0e5e9}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(ellipse at 12% 18%,#ffe8ec 0,transparent 30%),radial-gradient(ellipse at 88% 12%,#eee5ff 0,transparent 31%),linear-gradient(145deg,#fffaf4,#fff5f5 52%,#f8f2ff);overflow-x:hidden}
+    button,input,textarea{font:inherit}
+    .page{width:min(100% - 32px,960px);margin:auto;padding:28px 0 42px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+    .brand{font-size:13px;font-weight:750;letter-spacing:.13em;color:#8f7f91;text-transform:uppercase}
+    .brand span{color:var(--pink)}
+    .top-actions{display:flex;gap:9px}
+    button{border:0;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+    button:hover{transform:translateY(-2px)}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d5c7fa;outline-offset:3px}
+    .small-btn{padding:10px 15px;border-radius:999px;background:#fff;color:#6e5a80;box-shadow:0 6px 20px #49325712;font-size:13px;font-weight:700}
+    .small-btn.primary{background:#795db5;color:#fff}
+    main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:22px;align-items:stretch}
+    .card{position:relative;overflow:hidden;border:1px solid #fff;background:rgba(255,255,255,.77);border-radius:30px;box-shadow:0 24px 70px #5e3b5718;backdrop-filter:blur(14px)}
+    .birthday-card{min-height:550px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:46px 34px 32px}
+    .birthday-card:before,.birthday-card:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;filter:blur(1px);z-index:0}
+    .birthday-card:before{background:#ffe5ed;top:-105px;left:-88px}.birthday-card:after{background:#eee5ff;right:-110px;bottom:-105px}
+    .content{position:relative;z-index:1;width:100%}
+    .sparkle{font-size:27px;color:#e5b34e;letter-spacing:16px;margin:0 0 13px 15px;animation:twinkle 2.4s ease-in-out infinite}
+    .eyebrow{font-size:12px;letter-spacing:.28em;color:#a78a9c;font-weight:800;margin:0 0 8px}
+    h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(43px,8vw,72px);line-height:1.04;letter-spacing:.025em;margin:0;color:#6d528f}
+    .name{display:block;color:#df7792;font-family:inherit;font-size:clamp(32px,6vw,48px);font-weight:750;letter-spacing:.04em;margin-top:12px;overflow-wrap:anywhere}
+    .subtitle{font-size:15px;color:#8e7c91;margin:14px 0 0}
+    .cake{position:relative;width:124px;height:109px;margin:26px auto 17px}
+    .cake-top{position:absolute;width:118px;height:32px;left:3px;top:31px;background:#f8bdd0;border-radius:50%;border:4px solid #fff2f4;z-index:2}
+    .cake-body{position:absolute;left:4px;top:44px;width:116px;height:51px;border-radius:10px 10px 22px 22px;background:linear-gradient(90deg,#f9d7b6,#ffe8c8 48%,#f7cfad);box-shadow:inset 0 -7px #eeb1c3}
+    .icing{position:absolute;z-index:3;top:49px;left:12px;width:13px;height:18px;border-radius:0 0 12px 12px;background:#fff7f4;box-shadow:22px 0 #fff7f4,44px 0 #fff7f4,66px 0 #fff7f4,88px 0 #fff7f4}
+    .candle{position:absolute;z-index:4;left:56px;top:5px;width:12px;height:35px;border-radius:6px;background:repeating-linear-gradient(135deg,#fff 0 5px,#da83a2 5px 9px)}
+    .flame{position:absolute;z-index:5;left:54px;top:-12px;width:16px;height:22px;border-radius:80% 10% 70% 50%;background:#ffbf58;transform:rotate(45deg);box-shadow:0 0 18px #ffb34e;animation:flicker .7s ease-in-out infinite alternate}
+    .facts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 17px}
+    .pill{padding:8px 13px;border:1px solid #f4e7ed;background:#fff9fb;border-radius:99px;color:#8c6b83;font-size:12px;font-weight:700}
+    .message{max-width:440px;margin:14px auto 0;color:#685d70;font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+    .signature{margin:20px 0 0;color:#9e8298;font-size:13px}
+    .signature strong{display:block;margin-top:5px;color:#775d89;font-size:16px}
+    .hint{font-size:11px;color:#b1a3b2;margin-top:19px}
+    .side{padding:28px;display:flex;flex-direction:column}
+    .side-kicker{font-size:11px;letter-spacing:.2em;color:#c27d98;font-weight:800;margin:0 0 8px}
+    h2{font-family:Georgia,"Songti SC",serif;font-size:29px;margin:0 0 10px;color:#5e4d73}
+    .side-intro{font-size:13px;line-height:1.7;color:#8f8492;margin:0 0 24px}
+    .field{margin-bottom:15px}
+    label{display:block;font-size:12px;font-weight:750;color:#766a7c;margin-bottom:7px}
+    input,textarea{width:100%;border:1px solid #eee3e9;background:#fffdfd;border-radius:12px;padding:12px 13px;color:var(--ink);font-size:14px;transition:border .15s}
+    input:focus,textarea:focus{border-color:#c4a9da;outline:none}
+    textarea{min-height:97px;resize:vertical;line-height:1.65}
+    .two-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .hint-field{font-size:10px;font-weight:500;color:#a99eaa;margin-top:5px}
+    .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:7px}
+    .action{padding:13px 12px;border-radius:13px;font-size:13px;font-weight:750}
+    .action.main{color:#fff;background:linear-gradient(120deg,#d97898,#9071c9);box-shadow:0 8px 20px #b071a32e}
+    .action.sub{background:#f6f0fa;color:#78658e}
+    .music-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:21px;border-top:1px solid #f1e8ed}
+    .music-title{font-size:12px;font-weight:750;color:#766780}.music-note{font-size:11px;color:#a99eac;margin-top:4px}
+    .music-button{width:42px;height:42px;border-radius:50%;background:#f5eafa;color:#8a68ad;font-size:17px}
+    .footer{text-align:center;color:#aa9eaa;font-size:11px;margin:20px 0 0}
+    .toast{position:fixed;z-index:30;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#44364f;color:white;padding:11px 17px;border-radius:30px;font-size:13px;box-shadow:0 8px 30px #44364f33;transition:.25s;max-width:calc(100% - 28px);text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .confetti{position:fixed;z-index:20;top:-20px;pointer-events:none;animation:fall var(--duration) linear forwards;font-size:var(--size)}
+    .hidden{display:none!important}
+    @keyframes twinkle{50%{opacity:.55;transform:scale(.92)}}
+    @keyframes flicker{to{transform:rotate(38deg) scale(.92);opacity:.88}}
+    @keyframes fall{to{transform:translate(var(--drift),110vh) rotate(620deg);opacity:.15}}
+    @media(max-width:760px){.page{width:min(100% - 22px,560px);padding-top:17px}.brand{font-size:11px}.small-btn{padding:9px 12px;font-size:12px}main{grid-template-columns:1fr;gap:15px}.birthday-card{min-height:510px;padding:38px 23px 28px}.side{padding:23px}.footer{margin-top:15px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span>✦</span> A LITTLE BIRTHDAY MAGIC</div>
+      <div class="top-actions">
+        <button class="small-btn" id="editTop" type="button">✎ 编辑祝福</button>
+        <button class="small-btn primary" id="shareTop" type="button">分享给 TA ↗</button>
+      </div>
+    </header>
+    <main>
+      <section class="card birthday-card" aria-label="生日祝福卡片">
+        <div class="content">
+          <div class="sparkle" aria-hidden="true">✦ · ✦</div>
+          <p class="eyebrow">今天，值得被好好庆祝</p>
+          <h1>生日快乐<span class="name" id="cardName">亲爱的朋友</span></h1>
+          <p class="subtitle" id="subtitle">愿你的每一个愿望，都有星光回应</p>
+          <div class="cake" aria-hidden="true"><div class="flame" id="flame"></div><div class="candle"></div><div class="cake-top"></div><div class="icing"></div><div class="cake-body"></div></div>
+          <div class="facts" id="facts"></div>
+          <p class="message" id="cardMessage">愿新的一岁，快乐常在，所愿皆甜。愿你被温柔以待，也永远有勇气奔向喜欢的一切。</p>
+          <p class="signature">满载心意，送给你<strong id="cardSignature">你的朋友</strong></p>
+          <p class="hint">闭上眼睛，许个愿吧 ✨</p>
+        </div>
+      </section>
+      <aside class="card side" id="editor">
+        <p class="side-kicker">YOUR PERSONAL NOTE</p>
+        <h2>把心意写给 TA</h2>
+        <p class="side-intro">填好祝福，生成专属链接。把链接发到微信，对方点开就能看到这张生日卡片。</p>
+        <form id="greetingForm">
+          <div class="field"><label for="nameInput">对方名字</label><input id="nameInput" maxlength="32" placeholder="例如：小明" autocomplete="off"></div>
+          <div class="two-fields">
+            <div class="field"><label for="ageInput">年龄（选填）</label><input id="ageInput" type="number" min="1" max="150" inputmode="numeric" placeholder="例如：25"></div>
+            <div class="field"><label for="daysInput">认识的天数（选填）</label><input id="daysInput" type="number" min="0" max="100000" inputmode="numeric" placeholder="例如：365"></div>
+          </div>
+          <div class="field"><label for="messageInput">专属祝福语</label><textarea id="messageInput" maxlength="500" placeholder="写下一段只属于你们的祝福…"></textarea></div>
+          <div class="field"><label for="signatureInput">你的署名</label><input id="signatureInput" maxlength="32" placeholder="例如：一直支持你的我"></div>
+          <div class="form-actions">
+            <button class="action main" type="submit">生成专属卡片 ✨</button>
+            <button class="action sub" id="shareButton" type="button">复制分享链接</button>
+          </div>
+        </form>
+        <div class="music-row">
+          <div><div class="music-title">♪ 生日快乐歌</div><div class="music-note">点击播放 · 轻轻为 TA 唱一首</div></div>
+          <button class="music-button" id="musicButton" type="button" aria-label="播放生日快乐歌">▶</button>
+        </div>
+      </aside>
+    </main>
+    <p class="footer">用一点点心意，让今天变得特别。 · 音乐由浏览器即时演奏</p>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const defaults = {
+        name: '亲爱的朋友',
+        age: '',
+        days: '',
+        message: '愿新的一岁，快乐常在，所愿皆甜。愿你被温柔以待，也永远有勇气奔向喜欢的一切。',
+        from: '你的朋友'
+      };
+      const fields = ['name', 'age', 'days', 'message', 'from'];
+      const params = new URLSearchParams(location.search);
+      const hasSharedDetails = fields.some((key) => params.has(key));
+      const form = document.getElementById('greetingForm');
+      const editor = document.getElementById('editor');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      let audioContext;
+      let playing = false;
+
+      const readData = () => Object.fromEntries(fields.map((key) => [key, params.has(key) ? params.get(key) : defaults[key]]));
+      const data = readData();
+      const setForm = (values) => {
+        document.getElementById('nameInput').value = values.name;
+        document.getElementById('ageInput').value = values.age;
+        document.getElementById('daysInput').value = values.days;
+        document.getElementById('messageInput').value = values.message;
+        document.getElementById('signatureInput').value = values.from;
+      };
+      const showToast = (message) => {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      };
+      const render = (values) => {
+        const name = values.name.trim() || defaults.name;
+        document.getElementById('cardName').textContent = name;
+        document.getElementById('cardMessage').textContent = values.message.trim() || defaults.message;
+        document.getElementById('cardSignature').textContent = values.from.trim() || defaults.from;
+        const subtitle = values.age ? `今天是 ${name} 的 ${values.age} 岁生日` : '愿你的每一个愿望，都有星光回应';
+        document.getElementById('subtitle').textContent = subtitle;
+        const facts = document.getElementById('facts');
+        facts.replaceChildren();
+        if (values.age) addPill(facts, `🎂 ${values.age} 岁`);
+        if (values.days !== '') addPill(facts, `♡ 相识 ${Number(values.days).toLocaleString('zh-CN')} 天`);
+        document.title = `祝 ${name} 生日快乐 ✨`;
+      };
+      function addPill(parent, text) {
+        const pill = document.createElement('span');
+        pill.className = 'pill';
+        pill.textContent = text;
+        parent.append(pill);
+      }
+      const buildUrl = (values) => {
+        const url = new URL(location.href);
+        fields.forEach((key) => {
+          const value = values[key].trim();
+          if (value) url.searchParams.set(key, value);
+          else url.searchParams.delete(key);
+        });
+        return url.toString();
+      };
+      const readForm = () => ({
+        name: document.getElementById('nameInput').value,
+        age: document.getElementById('ageInput').value,
+        days: document.getElementById('daysInput').value,
+        message: document.getElementById('messageInput').value,
+        from: document.getElementById('signatureInput').value
+      });
+      const updateCard = (values, updateAddress) => {
+        render(values);
+        if (updateAddress) history.replaceState(null, '', buildUrl(values));
+      };
+      const share = async () => {
+        const url = buildUrl(readForm());
+        history.replaceState(null, '', url);
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: document.title, text: '送你一份专属生日祝福 🎂', url });
+          } else if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+            showToast('专属链接已复制，去微信发给 TA 吧！');
+          } else {
+            window.prompt('复制这条专属生日祝福链接，发给 TA：', url);
+          }
+        } catch (error) {
+          if (error.name !== 'AbortError') showToast('分享没有完成，请再试一次。');
+        }
+      };
+      const makeConfetti = () => {
+        const symbols = ['✦', '♥', '✿', '★', '🎉'];
+        for (let i = 0; i < 32; i++) {
+          const bit = document.createElement('span');
+          bit.className = 'confetti';
+          bit.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          bit.style.left = `${Math.random() * 100}vw`;
+          bit.style.setProperty('--duration', `${2.5 + Math.random() * 2.5}s`);
+          bit.style.setProperty('--drift', `${Math.random() * 180 - 90}px`);
+          bit.style.setProperty('--size', `${13 + Math.random() * 15}px`);
+          bit.style.color = ['#e7799a', '#a88ad6', '#e4b54e', '#81b6a4'][i % 4];
+          document.body.append(bit);
+          setTimeout(() => bit.remove(), 5100);
+        }
+      };
+      const playSong = async () => {
+        const button = document.getElementById('musicButton');
+        if (playing) {
+          if (audioContext) await audioContext.close();
+          audioContext = null;
+          playing = false;
+          button.textContent = '▶';
+          button.setAttribute('aria-label', '播放生日快乐歌');
+          return;
+        }
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          showToast('当前浏览器暂不支持播放音乐。');
+          return;
+        }
+        try {
+          audioContext = new AudioContextClass();
+          await audioContext.resume();
+          const notes = [
+            [392, .34], [392, .34], [440, .68], [392, .68], [523.25, .68], [493.88, 1.15],
+            [392, .34], [392, .34], [440, .68], [392, .68], [587.33, .68], [523.25, 1.15],
+            [392, .34], [392, .34], [783.99, .68], [659.25, .68], [523.25, .68], [493.88, .68], [440, 1.15],
+            [698.46, .34], [698.46, .34], [659.25, .68], [523.25, .68], [587.33, .68], [523.25, 1.25]
+          ];
+          let start = audioContext.currentTime + .08;
+          notes.forEach(([frequency, length]) => {
+            const oscillator = audioContext.createOscillator();
+            const volume = audioContext.createGain();
+            oscillator.type = 'sine';
+            oscillator.frequency.value = frequency;
+            volume.gain.setValueAtTime(.0001, start);
+            volume.gain.exponentialRampToValueAtTime(.12, start + .025);
+            volume.gain.setValueAtTime(.12, start + length * .72);
+            volume.gain.exponentialRampToValueAtTime(.0001, start + length);
+            oscillator.connect(volume);
+            volume.connect(audioContext.destination);
+            oscillator.start(start);
+            oscillator.stop(start + length + .02);
+            start += length + .04;
+          });
+          playing = true;
+          button.textContent = 'Ⅱ';
+          button.setAttribute('aria-label', '停止生日快乐歌');
+          setTimeout(async () => {
+            if (playing && audioContext) {
+              await audioContext.close();
+              audioContext = null;
+              playing = false;
+              button.textContent = '▶';
+              button.setAttribute('aria-label', '播放生日快乐歌');
+            }
+          }, Math.max(1000, (start - audioContext.currentTime) * 1000));
+        } catch (error) {
+          if (audioContext) await audioContext.close();
+          audioContext = null;
+          playing = false;
+          button.textContent = '▶';
+          showToast('音乐暂时无法播放，请检查浏览器设置。');
+        }
+      };
+
+      setForm(data);
+      render(data);
+      if (hasSharedDetails) editor.classList.add('hidden');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const values = readForm();
+        if (values.age && (Number(values.age) < 1 || Number(values.age) > 150)) {
+          showToast('年龄请填写 1 到 150 之间的数字。');
+          return;
+        }
+        if (values.days && (Number(values.days) < 0 || Number(values.days) > 100000)) {
+          showToast('认识的天数请填写 0 到 100000 之间的数字。');
+          return;
+        }
+        updateCard(values, true);
+        makeConfetti();
+        showToast('专属生日卡片已更新，可以分享给 TA 了！');
+      });
+      document.getElementById('shareButton').addEventListener('click', share);
+      document.getElementById('shareTop').addEventListener('click', share);
+      document.getElementById('musicButton').addEventListener('click', playSong);
+      document.getElementById('editTop').addEventListener('click', () => {
+        editor.classList.remove('hidden');
+        editor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    })();
+  </script>
+</body>
+</html>
